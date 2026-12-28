@@ -7,7 +7,7 @@ This platform enables osTicket for AI automation to answer customer questions an
 The S42 Assistant Support AI Agent consists of the agent component. It receives tickets from osTicket via this plugin, which is provided in this repository.
 The s42assistant-ost-signals plugin forwards ticket creation and thread entry events from osTicket to the S42 Assistant AI Agent Backend for processing and response creation.
 
-For details, see the product page https://solve42.de/s42-assistant/. For a technical use case description, see the company page https://solve42.de/uc/s42assistant.html#start.
+For details, see the product page https://solve42.de/s42-assistant/en/. For a technical use case description, see the company page https://solve42.de/en/uc/s42assistant.html#start.
 Here we handle only the installation part of the plugin.
 
 ## System requirements
@@ -52,7 +52,7 @@ Choose the first option if you want the latest stable version and choose cloning
 
 ```bash
 cd /var/www/osTicket/upload/include/plugins
-unzip s42assistant-ost-signals.zip
+unzip s42assistant-ost-signals-X.Y.Z.zip  # use the downloaded version
 cd s42assistant-ost-signals
 ```
 
@@ -79,7 +79,7 @@ Required parameters should be provided by S42 Assistant:
 
 1. **S42 Assistant Host URL**
    - Enter the full URL of your S42 Assistant API endpoint
-   - Example: `https://api.s42assistant.com/queue`
+   - Example: `https://assistant.example.com/api`
    - Must include protocol (https://)
 
 2. **API Key**
@@ -191,6 +191,17 @@ define('LOG_LEVEL', LOG_DEBUG);
 - **Plugin-specific Logs**: Check for "S42 Assistant Plugin" entries in system logs
 
 ## Updating the plugin
+
+### From 1.2.0 or older
+Version 1.3.0 has a new plugin ID and folder name, so osTicket treats it as a new plugin and does not take over the
+old settings. Do not extract it over the old folder.
+
+1. Note the settings of the old plugin instance. Have your API key ready, as osTicket does not display it.
+2. Disable the old plugin, so that tickets are not forwarded twice.
+3. Install the new version as described in [Installation](#installation) and enter the settings again.
+4. Test with a new ticket, then delete the old plugin and its folder.
+
+The steps below apply to updates from 1.3.0 onwards.
 
 ### 1. Backup current installation
 ```bash

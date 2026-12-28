@@ -5,6 +5,9 @@
 - On initial setup, when exactly one agent name matches S42 Assistant, Ticket Agent, or AI Agent, it is proposed as the response agent. An explicitly saved empty selection is preserved.
 - The response agent can be the same as the forwarding filter agent or a different agent.
 
+## Changes
+- The plugin has a new ID, folder name and setting names. It must be installed as a new plugin and configured again; see "Updating the plugin" in the README.
+
 # 2026-10-10 1.2.0 - Optional forwarding filters
 ## Feature
 - Added an optional agent selector that forwards only tickets visible to the selected agent.

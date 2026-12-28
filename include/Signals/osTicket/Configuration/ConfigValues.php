@@ -25,7 +25,7 @@ namespace S42Assistant\Plugin\Signals\osTicket\Configuration;
 require_once(__DIR__ . '/ExtraBooleanField.php');
 
 class ConfigValues {
-    const S42ASSISTANT_API_URL = 's42assistant_api_url';  // Example: https://ai.s42assistant.de/api
+    const S42ASSISTANT_API_URL = 's42assistant_api_url';  // Example: https://assistant.example.com/api
     const API_KEY = 'api_key';
     const TLS_CA_FILE = 'tls_ca_file';
     const FORWARD_ENABLED = 'forward_enabled';
